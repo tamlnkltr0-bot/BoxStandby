@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Box Standby</string>
+    <string name="accessibility_service_label">Box Standby action</string>
+    <string name="accessibility_service_description">Performs the Android lock-screen action when you press Standby.</string>
+
+    <string name="title">BOX STANDBY</string>
+    <string name="subtitle">Put your Android TV box into standby</string>
+    <string name="standby_button">Standby</string>
+    <string name="note">Press OK on your remote to activate standby.\nWake the box with HDMI-CEC or its power button, if supported.</string>
+    <string name="enable_service">Enable “Box Standby action” under Settings → Accessibility.</string>
+    <string name="unsupported">Android 9 or newer is needed for the lock-screen action.</string>
+    <string name="action_failed">The box didn’t accept the lock-screen action. It may only lock the screen, not enter standby.</string>
+</resources>

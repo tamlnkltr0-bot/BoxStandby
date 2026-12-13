@@ -1,0 +1,16 @@
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.aab
+out/
+
+# Signing material never goes in the repo.
+*.jks
+*.keystore
+keystore.properties
