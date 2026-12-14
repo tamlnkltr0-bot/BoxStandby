@@ -3,6 +3,7 @@ package com.boxstandby.tv
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.TypedValue
@@ -32,7 +33,7 @@ class MainActivity : Activity() {
             text = getString(R.string.title)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 32f)
             setTypeface(Typeface.DEFAULT_BOLD)
-            setTextColor(0xFFE0B84F.toInt())
+            setTextColor(0xFFED5C25.toInt())
             gravity = Gravity.CENTER
         }
         val subtitle = TextView(this).apply {
@@ -46,14 +47,17 @@ class MainActivity : Activity() {
         // The power symbol itself is the button: a large round target, not a rectangular box.
         val size = minOf(dp(260), (resources.displayMetrics.heightPixels * 0.25f).toInt())
         val standby = ImageButton(this).apply {
-            setBackgroundResource(R.drawable.power_button_bg)
-            setImageResource(R.drawable.ic_power)
-            imageTintList = getColorStateList(R.color.power_icon)
-            scaleType = ImageView.ScaleType.CENTER_INSIDE
-            setPadding(size / 4, size / 4, size / 4, size / 4)
+            background = null
+            setImageResource(R.drawable.power_button)
+            scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = getString(R.string.standby_button)
             isFocusable = true
             isFocusableInTouchMode = true
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) defaultFocusHighlightEnabled = false
+            setOnFocusChangeListener { v, has ->
+                v.animate().scaleX(if (has) 1.08f else 1f).scaleY(if (has) 1.08f else 1f)
+                    .setDuration(120).start()
+            }
             setOnClickListener {
                 if (!StandbyAccessibilityService.requestStandby()) {
                     val connected = StandbyAccessibilityService.isConnected()
